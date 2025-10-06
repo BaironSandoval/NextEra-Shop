@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# 🚀  NextEra-Shop — React + Shopify Storefront
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una tienda minimalista creada con **React (Vite)** que consume datos directamente desde **Shopify Storefront API**.  
+Incluye catálogo paginado, detalle de productos y un diseño responsive y profesional.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧩 Tecnologías principales
+- ⚛️ React + TypeScript + Vite  
+- 🧭 React Router DOM  
+- 🌐 Axios  
+- 🛍️ Shopify Storefront GraphQL API  
+- 🎨 CSS responsive (Grid + Flexbox)
 
-## React Compiler
+---
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## ⚙️ Variables de entorno
 
-## Expanding the ESLint configuration
+🚀 Instalación y ejecución
+# 1️⃣ Instalar dependencias
+npm install
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 2️⃣ Ejecutar el proyecto en modo desarrollo
+npm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 3️⃣ Construir para producción
+npm run build
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+# 4️⃣ Previsualizar el build
+npm run preview
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📁 Estructura del proyecto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+src/
+│
+├── components/
+│
+├── pages/
+│   ├── ProductList.tsx
+│   └── ProductDetail.tsx
+│
+├── services/
+│   └── shopify.ts
+│
+├── App.tsx
+└── main.tsx
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+
+## 🧠 Funcionalidades principales
+
+✅ Catálogo de productos cargado dinámicamente desde Shopify
+
+✅ Paginación con 5 productos por página
+
+✅ Vista de detalle con imagen, descripción y enlace de regreso
+
+✅ Diseño responsive y profesional
+
+✅ Integración con variables de entorno seguras
+
+Crea un archivo llamado `.env` en la raíz del proyecto y agrega tus credenciales de Shopify:
+
+## ✨ Autor
+
+Bairon Sandoval
+💡 Proyecto educativo para integrar Shopify con React y practicar GraphQL + TypeScript.
+
+## 📜 Licencia
+
+Libre uso educativo y personal. Puedes modificar y reutilizar el código con atribución al autor.
