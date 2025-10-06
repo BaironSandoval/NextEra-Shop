@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchAllProducts } from "../services/shopify";
+import { useTranslation } from "react-i18next";
 
 interface Product {
   id: string;
@@ -11,6 +12,7 @@ interface Product {
 }
 
 export default function ProductList() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -25,18 +27,16 @@ export default function ProductList() {
     fetchAll();
   }, []);
 
-  if (loading) return <p className="loading">Cargando productos...</p>;
+  if (loading) return <p className="loading">{t("loadingProducts")}</p>;
 
-  // Calcular índices de paginación
   const indexOfLast = currentPage * productsPerPage;
   const indexOfFirst = indexOfLast - productsPerPage;
   const currentProducts = products.slice(indexOfFirst, indexOfLast);
-
   const totalPages = Math.ceil(products.length / productsPerPage);
 
   return (
     <div className="catalog-container">
-      <h1 className="catalog-title">Catálogo de Productos</h1>
+      <h1 className="catalog-title">{t("catalogTitle")}</h1>
 
       <div className="product-grid">
         {currentProducts.map((product) => {
@@ -54,7 +54,7 @@ export default function ProductList() {
                   {product.description.slice(0, 80)}...
                 </p>
                 <Link to={`/producto/${product.handle}`} className="btn-detail">
-                  Ver detalle →
+                  {t("viewDetail")}
                 </Link>
               </div>
             </div>
@@ -62,24 +62,23 @@ export default function ProductList() {
         })}
       </div>
 
-      {/* Controles de paginación */}
       <div className="pagination">
         <button
           disabled={currentPage === 1}
-          onClick={() => setCurrentPage((prev) => prev - 1)}
+          onClick={() => setCurrentPage((p) => p - 1)}
         >
-          ← Anterior
+          {t("previous")}
         </button>
 
         <span>
-          Página {currentPage} de {totalPages}
+          {t("page")} {currentPage} {t("of")} {totalPages}
         </span>
 
         <button
           disabled={currentPage === totalPages}
-          onClick={() => setCurrentPage((prev) => prev + 1)}
+          onClick={() => setCurrentPage((p) => p + 1)}
         >
-          Siguiente →
+          {t("next")}
         </button>
       </div>
     </div>

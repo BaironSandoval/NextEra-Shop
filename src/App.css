@@ -186,3 +186,45 @@
 .pagination button:hover:not(:disabled) {
   background: #555;
 }
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #f5f5f7;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: "Inter", sans-serif;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+}
+
+.lang-switcher button {
+  background: white;
+  border: 1px solid #d0d0d5;
+  border-radius: 1.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #333;
+  transition: all 0.25s ease;
+}
+
+.lang-switcher button:hover {
+  background: #0070f3;
+  color: white;
+  border-color: #0070f3;
+  transform: translateY(-1px);
+}
+
+.lang-switcher button.active {
+  background: #0070f3;
+  color: white;
+  border-color: #0070f3;
+  font-weight: 600;
+}

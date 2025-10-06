@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { fetchProductByHandle } from "../services/shopify";
+import { useTranslation } from "react-i18next";
 
 interface Product {
   id: string;
@@ -16,6 +17,7 @@ interface Product {
 }
 
 const ProductDetail: React.FC = () => {
+  const { t } = useTranslation();
   const { handle } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -31,8 +33,8 @@ const ProductDetail: React.FC = () => {
     getProduct();
   }, [handle]);
 
-  if (loading) return <p className="loading">Cargando producto...</p>;
-  if (!product) return <p>Producto no encontrado</p>;
+  if (loading) return <p className="loading">{t("loadingProduct")}</p>;
+  if (!product) return <p>{t("productNotFound")}</p>;
 
   const image = product.images.edges[0]?.node.url;
 
@@ -44,17 +46,20 @@ const ProductDetail: React.FC = () => {
           <h2>{product.title}</h2>
           <p className="detail-description">{product.description}</p>
 
-          <h3>Variantes disponibles</h3>
+          <h3>{t("variants")}</h3>
           <ul>
             {product.variants.edges.map(({ node }) => (
               <li key={node.id}>
-                {node.title} — <strong>{node.price.amount} {node.price.currencyCode}</strong>
+                {node.title} —{" "}
+                <strong>
+                  {node.price.amount} {node.price.currencyCode}
+                </strong>
               </li>
             ))}
           </ul>
 
           <Link to="/" className="btn-back">
-            ← Volver al catálogo
+            {t("backToCatalog")}
           </Link>
         </div>
       </div>
